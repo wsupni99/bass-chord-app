@@ -5,15 +5,16 @@
     <title>Генератор аккордов для 4‑струнного баса</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="styles.css" />
+    <!-- Granim.js для анимированного фона -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/granim/2.0.0/granim.min.js"></script>
 </head>
 <body>
-<!-- Динамический фон -->
-<div class="gradient-bg"></div>
+<!-- canvas под анимированный фон -->
+<canvas id="bg-canvas" class="gradient-bg"></canvas>
 
-<!-- Оболочка приложения -->
 <div class="app-shell">
     <main class="main-block">
-        <h1 class="page-title">Генератор аккордов для 4‑струнного баса</h1>
+        <h1 class="page-title">Генератор аккордов для баса</h1>
 
         <section id="card-container"></section>
 
@@ -32,41 +33,59 @@
         </section>
 
         <section class="history-section">
-            <h2 class="history-title">История аккордов:</h2>
-            <ol id="history" class="history-list"></ol>
+            <h2 class="history-title">История аккордов</h2>
+            <div class="history-card">
+                <ol id="history" class="history-list"></ol>
+            </div>
         </section>
+
+        <section class="joke-section">
+            <h2 class="joke-title">Анекдот про басистов</h2>
+            <div class="joke-card">
+                <p id="joke-text" class="joke-text">
+                    Нажми «Сгенерировать анекдот», чтобы получить шутку про басистов.
+                </p>
+            </div>
+            <button id="joke-btn" class="btn btn-outline-secondary">
+                Сгенерировать анекдот
+            </button>
+            <div class="joke-history">
+                <h3 class="joke-history-title">Последние анекдоты</h3>
+                <ul id="joke-history-list" class="joke-history-list"></ul>
+            </div>
+        </section>
+
+
 
         <section class="resources-section">
             <div class="resources-inner">
-                <h2 class="resources-title">
-                    Полезные материалы по теории и аккордам
-                </h2>
+                <h2 class="resources-title">Полезные материалы по теории и аккордам</h2>
                 <p class="resources-subtitle">
                     Если хочется копнуть глубже в гармонию и аккорды на басу, посмотри эти материалы.
                 </p>
 
                 <div class="resources-grid">
-                    <a href="#" class="resource-card">
-                        <span class="resource-label">Статьи</span>
+                    <a href="https://www.studybass.com/" target="_blank" class="resource-card">
+                        <span class="resource-label">Статья</span>
                         <h3 class="resource-name">Теория и гармония для бас‑гитаристов</h3>
                         <p class="resource-desc">
                             Подборка статей по музыкальной теории и гармонии специально для баса.
                         </p>
                     </a>
 
-                    <a href="#" class="resource-card">
+                    <a href="https://youtu.be/BE68pTUutB0?si=6793ALSZ3jbBY2IZ" target="_blank" class="resource-card">
                         <span class="resource-label">Видео</span>
-                        <h3 class="resource-name">Разбор аккордов на басу (YouTube)</h3>
+                        <h3 class="resource-name">Классный разбор всей теории музыки</h3>
                         <p class="resource-desc">
-                            Урок с разбором аккордовых форм и их применением на верхних струнах.
+                            Там же есть плейлист с разбором аккордовых форм и их применением на верхних струнах.
                         </p>
                     </a>
 
-                    <a href="#" class="resource-card">
+                    <a href="https://youtu.be/N-4L4PWweGY?si=MCXXnx308Yrukdgy" target="_blank" class="resource-card">
                         <span class="resource-label">Видео</span>
                         <h3 class="resource-name">Практика аккордов и гармонии</h3>
                         <p class="resource-desc">
-                            Практические примеры аккордовых ходов и гармонии в контексте бас‑партии.
+                            Практические примеры аккордовых ходов и гармонии в контексте бас‑партий.
                         </p>
                     </a>
                 </div>

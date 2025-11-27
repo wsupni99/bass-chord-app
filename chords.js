@@ -1,5 +1,4 @@
-// Струны: [E, A, D, G]
-
+// TODO: Написать табы для всех аккордов
 const CHORDS = [
     // A
     { name: "A",      root: "A",  type: "major",  tab: [null,null,null,null] },
