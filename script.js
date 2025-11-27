@@ -6,122 +6,123 @@ const chordSelect = document.getElementById("chord-select");
 
 let history = [];
 
-// --- заполнение селекта всеми аккордами из CHORDS ---
+// заполнение селекта всеми аккордами из CHORDS
 function initChordSelect() {
     CHORDS.forEach((chord, index) => {
         const option = document.createElement("option");
-        option.value = index;                 // индекс в массиве CHORDS
+        option.value = index; // индекс в массиве CHORDS
         option.textContent = chord.name;
         chordSelect.appendChild(option);
     });
 }
 
-// --- рендер табов и карточки (как было) ---
+// рендер табов и карточки
 function renderTabGrid(tab) {
     const stringLabels = ["E", "A", "D", "G"];
-    let html = '<div class="tab-grid">';
-    for (let i = 0; i < 4; i++) {
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "tab-wrapper";
+
+    const grid = document.createElement("div");
+    grid.className = "tab-grid";
+
+    stringLabels.forEach((label, i) => {
+        const row = document.createElement("div");
+        row.className = "tab-row";
+
+        const stringSpan = document.createElement("span");
+        stringSpan.className = "tab-string";
+        stringSpan.textContent = label;
+
+        const line = document.createElement("span");
+        line.className = "tab-line";
+
+        const fretSpan = document.createElement("span");
+        fretSpan.className = "tab-fret";
         const fret = tab[i];
-        html += `
-      <div class="tab-row">
-        <span class="tab-string">${stringLabels[i]}</span>
-        <span class="tab-line"></span>
-        <span class="tab-fret">${
-            fret !== null && fret !== -1 && fret !== undefined ? fret : "&nbsp;"
-        }</span>
-      </div>
-    `;
-    }
-    html += "</div>";
-    return html;
+        fretSpan.textContent = fret === null ? "–" : fret;
+
+        row.appendChild(stringSpan);
+        row.appendChild(line);
+        row.appendChild(fretSpan);
+        grid.appendChild(row);
+    });
+
+    wrapper.appendChild(grid);
+    return wrapper;
 }
 
-function renderChordCard(chordObj) {
-    return `
-    <div class="chord-card text-center">
-      <div class="chord-title mb-1">${chordObj.name}</div>
-      <div class="chord-desc">${chordObj.desc || ""}</div>
-      ${renderTabGrid(chordObj.tab || [null, null, null, null])}
-    </div>
-  `;
-}
+function renderChordCard(chord) {
+    cardContainer.innerHTML = "";
 
-// --- история / localStorage (как было) ---
-function renderHistory() {
-    historyList.innerHTML = "";
-    history.forEach((item, idx) => {
-        const li = document.createElement("li");
-        li.textContent = `${idx + 1}. ${item}`;
-        historyList.appendChild(li);
+    const card = document.createElement("div");
+    card.className = "chord-card";
+
+    const title = document.createElement("div");
+    title.className = "chord-title";
+    title.textContent = chord.name;
+
+    const tabGrid = renderTabGrid(chord.tab);
+
+    card.appendChild(title);
+    card.appendChild(tabGrid);
+
+    cardContainer.appendChild(card);
+
+    // плавное появление
+    requestAnimationFrame(() => {
+        card.classList.add("visible");
     });
 }
 
-function saveToLocalStorage() {
-    localStorage.setItem("bassTabHistory", JSON.stringify(history));
-    localStorage.setItem("bassTabLastCard", cardContainer.innerHTML);
-}
-
-function loadFromLocalStorage() {
-    const hist = localStorage.getItem("bassTabHistory");
-    history = hist ? JSON.parse(hist) : [];
-    const last = localStorage.getItem("bassTabLastCard");
-    if (last) {
-        cardContainer.innerHTML = last;
-        const card = cardContainer.querySelector(".chord-card");
-        if (card) card.classList.add("visible");
-    }
-}
-
-// --- генерация/выбор аккорда ---
-
+// генерация случайного аккорда
 function getRandomChord() {
     const index = Math.floor(Math.random() * CHORDS.length);
     return CHORDS[index];
 }
 
-function showChord(chord) {
-    cardContainer.innerHTML = renderChordCard(chord);
-    setTimeout(() => {
-        const card = cardContainer.querySelector(".chord-card");
-        if (card) card.classList.add("visible");
-    }, 20);
-
+// обновление истории
+function updateHistory(chord) {
     history.unshift(chord.name);
-    renderHistory();
-    saveToLocalStorage();
+    if (history.length > 10) history.pop();
+
+    historyList.innerHTML = "";
+    history.forEach((name, i) => {
+        const li = document.createElement("li");
+        li.textContent = `${i + 1}. ${name}`;
+        historyList.appendChild(li);
+    });
 }
 
-// кнопка "Сгенерировать аккорд"
+// обработчики
 generateBtn.addEventListener("click", () => {
-    const selectedIndex = chordSelect.value;
-    const chord =
-        selectedIndex === "" ? getRandomChord() : CHORDS[Number(selectedIndex)];
-    showChord(chord);
+    let chord;
+
+    if (chordSelect.value === "") {
+        // случайный аккорд
+        chord = getRandomChord();
+    } else {
+        // аккорд по выбранному индексу
+        const index = parseInt(chordSelect.value, 10);
+        chord = CHORDS[index];
+    }
+
+    if (!chord) return;
+
+    renderChordCard(chord);
+    updateHistory(chord);
 });
 
-// выбор аккорда из списка сразу перерисовывает карточку
-chordSelect.addEventListener("change", () => {
-    if (chordSelect.value === "") return;
-    const chord = CHORDS[Number(chordSelect.value)];
-    showChord(chord);
-});
-
-// очистка
 clearBtn.addEventListener("click", () => {
     history = [];
-    renderHistory();
-    cardContainer.innerHTML = "";
-    localStorage.removeItem("bassTabHistory");
-    localStorage.removeItem("bassTabLastCard");
-    chordSelect.value = "";
+    historyList.innerHTML = "";
 });
 
-// инициализация
-window.addEventListener("DOMContentLoaded", () => {
+// инициализация при загрузке
+document.addEventListener("DOMContentLoaded", () => {
     initChordSelect();
-    loadFromLocalStorage();
-    renderHistory();
-    if (!cardContainer.innerHTML) {
-        showChord(getRandomChord());
-    }
+    // первый аккорд — случайный, чтобы не было пустого экрана
+    const firstChord = getRandomChord();
+    renderChordCard(firstChord);
+    updateHistory(firstChord);
 });

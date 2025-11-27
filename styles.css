@@ -1,36 +1,86 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    background: #020617;           /* тёмный базовый фон на случай, если градиент не загрузится */
+}
+
 body {
     font-family: "Montserrat", Arial, sans-serif;
-    background: radial-gradient(circle at top, #050816 0, #020617 55%, #000 100%);
+    background: transparent;       /* убираем свой фон, оставляем только у html */
     color: #e5e7eb;
 }
 
-.main-block {
-    max-width: 960px;
+/* Динамический фон — основной слой */
+.gradient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;                   /* ещё ниже, чем ::before, но выше html */
+    background:
+            radial-gradient(circle at 0% 0%, rgba(249,115,22,0.45), transparent 55%),
+            radial-gradient(circle at 100% 100%, rgba(59,130,246,0.45), transparent 55%),
+            linear-gradient(135deg, #020617, #0b1120, #020617);
+    background-size: 260% 260%;
+    animation: gradientShift 24s ease-in-out infinite;
 }
 
+/* Оболочка под контент */
+.app-shell {
+    min-height: 100vh;             /* на всю высоту, чтобы не было «дырок» */
+    background: transparent;       /* убираем старый radial-gradient */
+    position: relative;
+    z-index: 0;
+}
+
+/* Динамический фон: плавные круги поверх градиента */
+.app-shell::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    background:
+            radial-gradient(circle at 10% 20%, rgba(249,115,22,0.25) 0, transparent 55%),
+            radial-gradient(circle at 80% 80%, rgba(59,130,246,0.22) 0, transparent 55%),
+            radial-gradient(circle at 40% 90%, rgba(248,250,252,0.06) 0, transparent 55%);
+    opacity: 0.9;
+    animation: blobsMove 24s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* Основной блок */
+.main-block {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+/* Заголовок */
 .page-title {
     font-size: 2.4rem;
     font-weight: 600;
-}
-
-#card-container {
-    display: flex;
-    justify-content: center;
+    text-align: center;
+    padding-top: 40px;
+    margin-bottom: 32px;
 }
 
 /* Карточка аккорда */
+#card-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+}
 
 .chord-card {
     width: 100%;
     max-width: 720px;
     margin: 0 auto 24px auto;
-    background: rgba(15, 23, 42, 0.96);
-    border-radius: 18px;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    box-shadow: 0 18px 60px rgba(15, 23, 42, 0.85);
-    padding: 22px 26px;
+    background: #020617;
+    border-radius: 16px;
+    border: 1px solid #1f2937;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.6);
+    padding: 20px 24px;
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
     transition: opacity 0.25s ease-out, transform 0.25s ease-out;
 }
 
@@ -40,56 +90,48 @@ body {
 }
 
 .chord-title {
-    font-size: 2.2rem;
+    font-size: 2.1rem;
     color: #f97316;
     font-weight: 700;
+    text-align: center;
+    margin-bottom: 12px;
 }
 
 .chord-desc {
     color: #d1d5db;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     margin-bottom: 0.4rem;
+    text-align: center;
 }
-
-.chord-select {
-    max-width: 220px;
-    min-width: 190px;
-    background-color: #020617;
-    color: #e5e7eb;
-    border-radius: 999px;
-    border: 1px solid #4b5563;
-    padding: 8px 14px;
-}
-.chord-select:focus {
-    border-color: #f97316;
-    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.4);
-}
-
 
 /* Таб‑сетка */
+.tab-wrapper {
+    display: flex;
+    justify-content: center;
+}
 
 .tab-grid {
     display: inline-block;
-    padding: 10px 14px;
+    padding: 8px 12px;
     border-radius: 10px;
     background: #020617;
-    box-shadow: inset 0 0 0 1px rgba(31, 41, 55, 0.9);
-    margin-top: 10px;
+    box-shadow: inset 0 0 0 1px #1f2937;
+    margin-top: 8px;
 }
 
 .tab-row {
     display: flex;
     align-items: center;
-    margin: 4px 0;
+    margin: 3px 0;
     font-family: monospace;
-    font-size: 1.1rem;
+    font-size: 1rem;
 }
 
 .tab-string {
     width: 22px;
     text-align: right;
     margin-right: 8px;
-    font-weight: bold;
+    font-weight: 600;
     color: #facc15;
 }
 
@@ -106,35 +148,76 @@ body {
     color: #e5e7eb;
 }
 
-/* Кнопки: оранжевый акцент */
+/* Кнопки и селект */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.chord-select {
+    max-width: 220px;
+    min-width: 190px;
+    background-color: #020617;
+    color: #e5e7eb;
+    border-radius: 999px;
+    border: 1px solid #4b5563;
+    padding: 8px 14px;
+}
+
+.chord-select:focus {
+    outline: none;
+    border-color: #f97316;
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+
+.btn {
+    cursor: pointer;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.96rem;
+    border: 1px solid transparent;
+    transition: background 0.16s ease-out, box-shadow 0.16s ease-out,
+    transform 0.06s ease-out, filter 0.1s;
+}
 
 .btn-primary {
     background: linear-gradient(135deg, #f97316, #fb923c);
     border: none;
     color: #111827;
-    box-shadow: 0 10px 30px rgba(249, 115, 22, 0.45);
+    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
 }
 
 .btn-primary:hover {
-    filter: brightness(1.05);
-    box-shadow: 0 16px 40px rgba(249, 115, 22, 0.7);
+    filter: brightness(1.03);
+    box-shadow: 0 10px 26px rgba(249, 115, 22, 0.45);
+    transform: translateY(-1px);
 }
 
 .btn-outline-secondary {
     border-color: #6b7280;
     color: #e5e7eb;
+    background: transparent;
 }
 
 .btn-outline-secondary:hover {
-    background: #6b7280;
+    background: #4b5563;
     color: #e5e7eb;
 }
 
 /* История */
-
 .history-section {
     max-width: 420px;
-    margin: 0 auto 40px auto;
+    margin: 0 auto 36px auto;
+}
+
+.history-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
 }
 
 .history-list {
@@ -142,12 +225,11 @@ body {
     padding-left: 1.1rem;
 }
 
-/* Блок полезных ресурсов */
-
+/* Блок ресурсов */
 .resources-section {
-    margin-top: 40px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(148, 163, 184, 0.3);
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
 }
 
 .resources-inner {
@@ -157,62 +239,91 @@ body {
 }
 
 .resources-title {
-    font-size: 1.9rem;
+    font-size: 1.8rem;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     color: #f9fafb;
 }
 
 .resources-subtitle {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     color: #9ca3af;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 }
 
 .resources-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
+    gap: 16px;
 }
 
 .resource-card {
     display: block;
-    padding: 16px 18px;
-    border-radius: 14px;
-    background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.15), transparent 55%),
-    rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.35);
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #020617;
+    border: 1px solid #1f2937;
     color: inherit;
     text-decoration: none;
-    transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, border-color 0.18s;
+    transition: transform 0.16s ease-out, box-shadow 0.16s ease-out,
+    border-color 0.16s;
 }
 
 .resource-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
-    border-color: rgba(249, 115, 22, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.7);
+    border-color: rgba(249, 115, 22, 0.7);
 }
 
 .resource-label {
     display: inline-flex;
     padding: 2px 8px;
     border-radius: 999px;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #fed7aa;
-    background: rgba(249, 115, 22, 0.25);
-    margin-bottom: 6px;
+    background: rgba(249, 115, 22, 0.18);
+    margin-bottom: 4px;
 }
 
 .resource-name {
-    font-size: 1.02rem;
+    font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
     color: #e5e7eb;
 }
 
 .resource-desc {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #9ca3af;
+}
+
+/* Анимация движения пятен */
+@keyframes blobsMove {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+        transform: translate3d(10%, -5%, 0) scale(1.05);
+    }
+    66% {
+        transform: translate3d(-8%, 8%, 0) scale(0.98);
+    }
+    100% {
+        transform: translate3d(5%, 3%, 0) scale(1.03);
+    }
+}
+
+/* Анимация градиента */
+@keyframes gradientShift {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(-2%, 3%, 0);
+    }
+    100% {
+        transform: translate3d(3%, -2%, 0);
+    }
 }

@@ -4,41 +4,36 @@
     <meta charset="UTF-8" />
     <title>Генератор аккордов для 4‑струнного баса</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-    />
-    <link
-            href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap"
-            rel="stylesheet"
-    />
     <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="container py-5">
-    <div class="main-block mx-auto text-center">
-        <h1 class="page-title mb-4">
-            Генератор аккордов для 4‑струнного баса
-        </h1>
+<!-- Динамический фон -->
+<div class="gradient-bg"></div>
 
-        <div id="card-container" class="mb-3"></div>
+<!-- Оболочка приложения -->
+<div class="app-shell">
+    <main class="main-block">
+        <h1 class="page-title">Генератор аккордов для 4‑струнного баса</h1>
 
-        <div class="controls-row d-flex justify-content-center gap-3 mb-4 flex-wrap">
-            <select id="chord-select" class="form-select chord-select">
+        <section id="card-container"></section>
+
+        <section class="controls">
+            <select id="chord-select" class="chord-select">
                 <option value="">Случайный аккорд</option>
             </select>
 
-            <button id="generate-btn" class="btn btn-primary btn-lg">
+            <button id="generate-btn" class="btn btn-primary">
                 Сгенерировать аккорд
             </button>
-            <button id="clear-btn" class="btn btn-outline-secondary btn-lg">
+
+            <button id="clear-btn" class="btn btn-outline-secondary">
                 Очистить историю
             </button>
-        </div>
+        </section>
 
-        <section class="history-section text-start">
-            <h4 class="mt-2 mb-2">История аккордов:</h4>
-            <ul id="history" class="history-list mb-0"></ul>
+        <section class="history-section">
+            <h2 class="history-title">История аккордов:</h2>
+            <ol id="history" class="history-list"></ol>
         </section>
 
         <section class="resources-section">
@@ -51,46 +46,25 @@
                 </p>
 
                 <div class="resources-grid">
-                    <a
-                            class="resource-card"
-                            href="https://bassguitarpro.ru/uroki/teoriya-i-garmoniya/"
-                            target="_blank"
-                            rel="noopener"
-                    >
-                        <div class="resource-label">СТАТЬИ</div>
-                        <h3 class="resource-name">
-                            Теория и гармония для бас‑гитаристов
-                        </h3>
+                    <a href="#" class="resource-card">
+                        <span class="resource-label">Статьи</span>
+                        <h3 class="resource-name">Теория и гармония для бас‑гитаристов</h3>
                         <p class="resource-desc">
                             Подборка статей по музыкальной теории и гармонии специально для баса.
                         </p>
                     </a>
 
-                    <a
-                            class="resource-card"
-                            href="https://youtu.be/BE68pTUutB0?si=6793ALSZ3jbBY2IZ"
-                            target="_blank"
-                            rel="noopener"
-                    >
-                        <div class="resource-label">ВИДЕО</div>
-                        <h3 class="resource-name">
-                            Разбор аккордов на басу (YouTube)
-                        </h3>
+                    <a href="#" class="resource-card">
+                        <span class="resource-label">Видео</span>
+                        <h3 class="resource-name">Разбор аккордов на басу (YouTube)</h3>
                         <p class="resource-desc">
                             Урок с разбором аккордовых форм и их применением на верхних струнах.
                         </p>
                     </a>
 
-                    <a
-                            class="resource-card"
-                            href="https://youtu.be/N-4L4PWweGY?si=MCXXnx308Yrukdgy"
-                            target="_blank"
-                            rel="noopener"
-                    >
-                        <div class="resource-label">ВИДЕО</div>
-                        <h3 class="resource-name">
-                            Практика аккордов и гармонии
-                        </h3>
+                    <a href="#" class="resource-card">
+                        <span class="resource-label">Видео</span>
+                        <h3 class="resource-name">Практика аккордов и гармонии</h3>
                         <p class="resource-desc">
                             Практические примеры аккордовых ходов и гармонии в контексте бас‑партии.
                         </p>
@@ -98,7 +72,7 @@
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 </div>
 
 <script src="chords.js"></script>
